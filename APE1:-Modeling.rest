@@ -1,11 +1,28 @@
+.. contents:: Table of Contents
+
+.. author:: Nadia Dencheva, Perry Geenfield
+
+.. date:: 2013 October 14
+
+.. type:: Standards Track
+
+.. status:: Provisionally Accepted/Implementation under way
+
+Branches and Pull Requests
+--------------------------
+
+https://github.com/astropy/astropy/tree/master/astropy/modeling
+
 Abstract
+--------
 
 This APE proposes adding a modeling and fitting framework to astropy which supports 1D and 2D models.
 Models and fitters should be independent: models should not reference fitters explicitly and adding new fitters should not require changing existing models. It should be easy to add new models and fitters. It should be possible to create new models by combining existing ones in various ways. Furthermore there should be a flexible way to assign input to models. Models with constraints and constrained fitting should be supported.
 
 The goal is to eventually provide a rich tool set of models and fitters such that most users will not need to define new model classes, nor special purpose fitting routines (but not making that hard to do if it is necessary).
 
-Detailed description:
+Detailed description
+--------------------
 
 The models and especially composite models will be used as transforms in the generalized World Coordinate System (WCS) package. For this purpose it should be possible to combine models in series and in parallel and have a way to assign input to models. Fitting may be used to derive the transformations.
 
