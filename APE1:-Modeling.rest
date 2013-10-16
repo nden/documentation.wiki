@@ -1,6 +1,6 @@
 .. contents:: Table of Contents
 
-.. author:: Nadia Dencheva, Perry Geenfield
+.. author:: Nadia Dencheva
 
 .. date:: 2013 October 14
 
