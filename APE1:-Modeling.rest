@@ -27,3 +27,29 @@ Detailed description
 The models and especially composite models will be used as transforms in the generalized World Coordinate System (WCS) package. For this purpose it should be possible to combine models in series and in parallel and have a way to assign input to models. Fitting may be used to derive the transformations.
 
 Another use case of the package is fitting astrophysical models to data. It will be possible to fit composite models defined by a model language which supports expressions like model = model1 + model2. The proposed functionality will allow users to add, remove or change parameter constraints interactively.
+
+Implementation
+--------------
+
+There are three core models which implement this functionality:
+
+- modeling.core.py contains the base classes of all models.
+- modeling.fitting.py constains the base class for all fitters
+- modeling.parameters contains `modeling.Parameter` and `modeling.Parameters`
+
+
+N/A
+
+Backward compatibility
+----------------------
+
+N/A
+
+Alternatives
+------------
+
+
+
+Decision Rationale
+------------------
+
