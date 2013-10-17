@@ -17,7 +17,7 @@ Abstract
 --------
 
 This APE proposes adding a modeling and fitting framework to astropy which supports 1D and 2D models.
-In this framework models should not reference fitters explicitly and adding new fitters should not require changing existing models. The goal is to make it easy to extend and to add new models and fitters. It should be possible to create new models by combining existing ones in various ways. Furthermore there should be a flexible way to assign input to models. Models with constraints and constrained fitting should be supported.
+In this framework models should not be tied to fitters explicitly and adding new fitters should not require changing existing models. The goal is to make it easy to extend and to add new models and fitters. It should be possible to create new models by combining existing ones in various ways. Furthermore there should be a flexible way to assign input to models. Models with constraints and constrained fitting should be supported.
 
 The goal is to eventually provide a rich set of models and fitters such that most users will not need to define new model classes, nor special purpose fitting routines (but not making that hard to do if it is necessary).
 
