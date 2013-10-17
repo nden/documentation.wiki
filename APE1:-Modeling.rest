@@ -61,7 +61,7 @@ N/A
 Alternatives
 ------------
 
-This section describes the alternative implementation.
+This section describes an alternative API and implementation.
 
 Branches and Pull Requests for Alternatives
 -------------------------------------------
