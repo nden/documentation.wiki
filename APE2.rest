@@ -1,17 +1,16 @@
 .. contents:: Table of Contents
 
-.. author:: Nadia Dencheva
+Modeling
+--------
 
-.. date:: 2013 October 14
+author: Nadia Dencheva, Erik Bray
 
-.. type:: Standards Track
+date: 2013 October 14
 
-.. status:: Provisionally Accepted/Implementation under way
+type: Standards Track
 
-Status
-------
+status: Provisionally Accepted/Implementation under way
 
-**Provisionally Accepted/Implementation underway**
 
 Branches and Pull Requests
 --------------------------
