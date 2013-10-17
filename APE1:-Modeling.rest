@@ -26,6 +26,8 @@ In this framework models should not be tied to fitters explicitly and adding new
 
 The goal is to eventually provide a rich set of models and fitters such that most users will not need to define new model classes, nor special purpose fitting routines (but not making that hard to do if it is necessary).
 
+There are currently two proposed implementations. This APE aims to facilitate a decision on which one to choose.
+
 Detailed description
 --------------------
 
@@ -37,6 +39,7 @@ This will integrate with other astropy functionality, e.g. Quantities.
 
 Implementation
 --------------
+This section describes the current implementation in master.
 
 There are three core models which implement this functionality:
 
@@ -58,7 +61,12 @@ N/A
 Alternatives
 ------------
 
+This section describes the alternative implementation.
 
+Branches and Pull Requests for Alternatives
+-------------------------------------------
+
+https://github.com/astropy/astropy/pull/1086
 
 Decision Rationale
 ------------------
