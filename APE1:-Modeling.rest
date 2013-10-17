@@ -53,10 +53,7 @@ The base class of all models is `Model`. It is an abstract class which takes as 
 Models which are not fittable should subclass `Model`. For each parameter in the  parameter list `Model` attaches a property to the subclass. `Model` also defines a `param_sets` getter property which returns an array of the current values of all parameters with each set in a column.
 Fittable models should subclass `ParametricModel` or one of its derivative classes `Parametric1DModel` or `Parametric2DModel`.
 
-Backward compatibility
-----------------------
 
-N/A
 
 Alternatives
 ------------
@@ -68,6 +65,11 @@ Branches and Pull Requests for Alternatives
 
 https://github.com/astropy/astropy/pull/1086
 
+
+Backward compatibility
+----------------------
+
+N/A
 Decision Rationale
 ------------------
 
