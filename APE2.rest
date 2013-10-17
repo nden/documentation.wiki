@@ -104,7 +104,7 @@ Define and fit a model which is a sum of two gaussians:
 >>>     return (1. / (sigma1 * np.sqrt(2. * np.pi)) * np.exp(-0.5 * ((x - mean1) / sigma1)**2) +
 >>>             1. / (sigma2 * np.sqrt(2. * np.pi)) * np.exp(-0.5 * ((x - mean2) / sigma2)**2))
 >>> model = models.Custom1DModel(sum_of_gaussians)
->>> fitter = fitting.NonLinearLSQFitter(m)
+>>> fitter = fitting.NonLinearLSQFitter(model)
 >>> new_model = fitter(x, y)
 
 
@@ -123,6 +123,7 @@ Backward compatibility
 ----------------------
 
 N/A
+
 Decision Rationale
 ------------------
 
