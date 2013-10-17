@@ -40,6 +40,9 @@ Implementation
 --------------
 This section describes the current implementation in master.
 
+Design
+******
+
 There are three core models which implement this functionality:
 
 - core.py contains the base classes of all models
@@ -48,10 +51,61 @@ There are three core models which implement this functionality:
 
 Their role/implementation is described below. 
 
-The base class of all models is `Model`. It is an abstract class which takes as arguments a list of parameter names, number of inputs, number of outputs and the number of parameter sets in the model.
-Models which are not fittable should subclass `Model`. For each parameter in the  parameter list `Model` attaches a property to the subclass. `Model` also defines a `param_sets` getter property which returns an array of the current values of all parameters with each set in a column.
-Fittable models should subclass `ParametricModel` or one of its derivative classes `Parametric1DModel` or `Parametric2DModel`.
+The base class of all models is Model.
 
+https://github.com/astropy/astropy/blob/master/astropy/modeling/core.py#L167
+
+It is an abstract class which takes as
+arguments a list of parameter names, number of inputs, number of outputs and the
+number of parameter sets in the model. Models which are not fittable should subclass
+Model. For each parameter in the parameter list Model attaches a property to the subclass.
+Model also defines a param_sets getter property which returns an array of the current
+values of all parameters with each set in a column.
+
+Fittable models subclass ParametricModel or one of its derivative classes
+Parametric1DModel
+
+https://github.com/astropy/astropy/blob/master/astropy/modeling/core.py#L912
+
+or Parametric2DModel.
+
+https://github.com/astropy/astropy/blob/master/astropy/modeling/core.py#L957
+
+There is also helper classes Custom1DModel
+
+https://github.com/astropy/astropy/blob/master/astropy/modeling/functional_models.py#L1096
+
+which is meant to facilitate creating models from user defined functions.
+
+The Parameters class is what makes the link between models and fitters. 
+
+https://github.com/astropy/astropy/blob/master/astropy/modeling/parameters.py#L310
+
+It is a flat list of a model's fit parameters. A fitter takes a model as input and modifies the
+list of parameters.
+
+User API
+********
+The examples here assume this import statement was executed:
+
+>>> from astropy.modeling import models, fitting
+
+Create a serial composite model which shifts the input in x and then applies a 2D polynomial.
+
+>>> offx = models.ShiftModel(-3.2)
+>>> poly2 = models.Poly2DModel(2)
+>>> serial_composite_model = SCompositeModel([offx, poly2], inmap=[['x'], ['x', 'y']], 
+>>>                                          outmap=[['x'], ['z']])
+
+Define and fit a model which is a sum of two gaussians:
+
+>>> def sum_of_gaussians(x, amplitude1=1., mean1=0., sigma1=1.,
+>>>                         amplitude2=1., mean2=1., sigma2=1.):
+>>>     return (1. / (sigma1 * np.sqrt(2. * np.pi)) * np.exp(-0.5 * ((x - mean1) / sigma1)**2) +
+>>>             1. / (sigma2 * np.sqrt(2. * np.pi)) * np.exp(-0.5 * ((x - mean2) / sigma2)**2))
+>>> model = models.Custom1DModel(sum_of_gaussians)
+>>> fitter = fitting.NonLinearLSQFitter(m)
+>>> new_model = fitter(x, y)
 
 
 Alternatives
