@@ -8,6 +8,11 @@
 
 .. status:: Provisionally Accepted/Implementation under way
 
+Status
+------
+
+**Provisionally Accepted/Implementation underway**
+
 Branches and Pull Requests
 --------------------------
 
