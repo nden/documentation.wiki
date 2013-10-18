@@ -20,7 +20,7 @@ https://github.com/astropy/astropy/tree/master/astropy/modeling
 Abstract
 --------
 
-This APE proposes adding a modeling and fitting framework to astropy which supports 1D and 2D models.
+This APE proposes adding a modeling and fitting framework to Astropy which supports 1D and 2D models.
 In this framework models should not be tied to fitters explicitly and adding new fitters should not require changing existing models. The goal is to make it easy to extend and to add new models and fitters. It should be possible to create new models by combining existing ones in various ways. Furthermore there should be a flexible way to assign input to models. Models with constraints and constrained fitting should be supported.
 
 The goal is to eventually provide a rich set of models and fitters such that most users will not need to define new model classes, nor special purpose fitting routines (but not making that hard to do if it is necessary).
@@ -34,7 +34,7 @@ The models and especially composite models will be used as transforms in the gen
 
 Another use case of the package is fitting astrophysical models to data. It will be possible to fit composite models defined by a model language which supports expressions like model = model1 + model2. The proposed functionality will allow users to add, remove or change parameter constraints interactively.
 
-This will integrate with other astropy functionality, e.g. Quantities.
+This will integrate with other Astropy functionality, e.g. Quantities.
 
 Implementation
 --------------
@@ -43,41 +43,41 @@ This section describes the current implementation in master.
 Design
 ******
 
-There are three core models which implement this functionality:
+There are three core modules which implement this functionality:
 
 - core.py contains the base classes of all models
-- fitting.py constains the base class for all fitters
+- fitting.py contains the base class for all fitters
 - parameters.py contains `Parameter` and `Parameters` classes
 
 Their role/implementation is described below. 
 
-The base class of all models is Model.
+The base class of all models is ``Model``.
 
 https://github.com/astropy/astropy/blob/master/astropy/modeling/core.py#L167
 
-It is an abstract class which takes as
+It is an abstract base class which takes as
 arguments a list of parameter names, number of inputs, number of outputs and the
 number of parameter sets in the model. Models which are not fittable should subclass
-Model. For each parameter in the parameter list Model attaches a property to the subclass.
-Model also defines a param_sets getter property which returns an array of the current
+``Model``. For each parameter in the parameter list ``Model`` attaches a property to the subclass.
+Model also defines a ``param_sets`` property which returns an array of the current
 values of all parameters with each set in a column.
 
-Fittable models subclass ParametricModel or one of its derivative classes
-Parametric1DModel
+Fittable models subclass ``ParametricModel`` or one of its derivative classes
+``Parametric1DModel``
 
 https://github.com/astropy/astropy/blob/master/astropy/modeling/core.py#L912
 
-or Parametric2DModel.
+or ``Parametric2DModel``.
 
 https://github.com/astropy/astropy/blob/master/astropy/modeling/core.py#L957
 
-There is also helper classes Custom1DModel
+There is also a helper class ``Custom1DModel``
 
 https://github.com/astropy/astropy/blob/master/astropy/modeling/functional_models.py#L1096
 
 which is meant to facilitate creating models from user defined functions.
 
-The Parameters class is what makes the link between models and fitters. 
+The ``Parameters`` class is what makes the link between models and fitters. 
 
 https://github.com/astropy/astropy/blob/master/astropy/modeling/parameters.py#L310
 
