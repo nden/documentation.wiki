@@ -86,26 +86,26 @@ list of parameters.
 
 User API
 ********
-The examples here assume this import statement was executed:
+The examples here assume this import statement was executed::
 
->>> from astropy.modeling import models, fitting
+    >>> from astropy.modeling import models, fitting
 
-Create a serial composite model which shifts the input in x and then applies a 2D polynomial.
+Create a serial composite model which shifts the input in x and then applies a 2D polynomial::
 
->>> offx = models.ShiftModel(-3.2)
->>> poly2 = models.Poly2DModel(2)
->>> serial_composite_model = SCompositeModel([offx, poly2], inmap=[['x'], ['x', 'y']], 
->>>                                          outmap=[['x'], ['z']])
+    >>> offx = models.ShiftModel(-3.2)
+    >>> poly2 = models.Poly2DModel(2)
+    >>> serial_composite_model = SerialCompositeModel((offx, poly2), inmap=(('x'), ('x', 'y')), 
+    ...                                               outmap=(('x'), ('z')))
 
-Define and fit a model which is a sum of two gaussians:
+Define and fit a model which is a sum of two gaussians::
 
->>> def sum_of_gaussians(x, amplitude1=1., mean1=0., sigma1=1.,
->>>                         amplitude2=1., mean2=1., sigma2=1.):
->>>     return (1. / (sigma1 * np.sqrt(2. * np.pi)) * np.exp(-0.5 * ((x - mean1) / sigma1)**2) +
->>>             1. / (sigma2 * np.sqrt(2. * np.pi)) * np.exp(-0.5 * ((x - mean2) / sigma2)**2))
->>> model = models.Custom1DModel(sum_of_gaussians)
->>> fitter = fitting.NonLinearLSQFitter(model)
->>> new_model = fitter(x, y)
+    >>> def sum_of_gaussians(x, amplitude1=1., mean1=0., sigma1=1.,
+    ...                      amplitude2=1., mean2=1., sigma2=1.):
+    >>>     return (1. / (sigma1 * np.sqrt(2. * np.pi)) * np.exp(-0.5 * ((x - mean1) / sigma1)**2) +
+    ...             1. / (sigma2 * np.sqrt(2. * np.pi)) * np.exp(-0.5 * ((x - mean2) / sigma2)**2))
+    >>> model = models.Custom1DModel(sum_of_gaussians)
+    >>> fitter = fitting.NonLinearLSQFitter(model)
+    >>> new_model = fitter(x, y)
 
 
 Alternatives
