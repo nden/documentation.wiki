@@ -21,27 +21,63 @@ to be implemented.
 Detailed description
 --------------------
 
-The initial motivation for this work was to create a flexible framework for models on which to base the future generalized WCS package. However, it has been recognized that this framework can be used in other ways and the aim is to have eventually a rich set of astrophysical models included as well as. Nevertheless a major goal is to make it easy to extend by users wishing to add new models and fitting routines. 
+The initial motivation for this work was to create a flexible framework for models on which to base the future generalized World Coordinate System (WCS) package. However, it has been recognized that this framework can be used in other ways and the aim is to have eventually a rich set of astrophysical models included as well as. Nevertheless a major goal is to make it easily extendable by users wishing to add new models and fitting routines. 
 
 Requirements and General Design
 -------------------------------
 
-This framework consists of two major subsystems - models and fitting routines - which work together but are independent.
-In this framework models are not explicitly tied to fitting routines (called "fitters") and adding new fitters does not require changing existing models. This is  achieved by a special Parameters class which acts as a mediator between models and fitters. 
-Furthermore optimization methods (called "optimizers") and statistic methods are independent too and fitters are constructed by combining optimization with statistic methods.
+This framework consists of two major subsystems - models and fitting routines (called "fitters") - which work together but are independent. Models are not explicitly tied to fitters and adding new fitters does not require changing existing models. This is  achieved by a special ``Parameters`` class which acts as a mediator between models and fitters. Furthermore optimization methods (called "optimizers") and statistic methods are independent too and fitters are constructed by combining optimization with statistic methods.
+This minimizes the required changes when adding new models, statistic or optimization methods. 
 
-Models can be combined in various ways to create composite models which can be evaluated or fit to data. Because of the complexity of matching data to the input of composite models, there exists a flexible way to map one to the other.
+Models can be combined in various ways to create composite models which can be evaluated or fit to data.
+Because of the complexity of matching data to the input of composite models, there exists a flexible way to map one to the other. Composite models are useful for solving astrophysical problems. They are also necessary and in the core of the new generalized WCS package. The mapping between data and model input is useful for WCS transformations which require a change in dimensionality, for example a transformation from image to cube.
 
-An instance of a model can represent multiple models of the same type by passing multiple sets of parameters to the model initializer ("multidimensional model").
+An instance of a model can represent multiple models of the same type by passing multiple sets of parameters to the model initializer ("multidimensional model"). An example use case is fitting a polynomial to a pixel row ("up-the-ramp") in a IR ramp observation. Currently fitting of non-linear models is TBI.
 
 For fitting purposes models support various constraints but it's up to the fitter whether these constraints can be supported during fitting.
 
-Fitters  provide some estimate (TBD) of the errors associated with fitting.
+Fitters  provide some estimate (TBD, TBI) of the errors associated with fitting.
 
 Models and fitters accept as parameters and input Quantities but internally work with numbers.
 
 The framework should support models implemented in C.
 
+There are five modules which implement this functionality:
+
+- core.py contains the base classes of all models
+- fitting.py contains fitters
+- optimizers.py stores optimization methods
+- statistic.py is where statistic functions are stores
+- parameters.py contains `Parameter` and `Parameters` classes
+
+Their role/implementation is described below in some more detail.
+
+The base class of all models is ``Model``.
+
+Model
+-----
+
+Class Variables
+
+Instance Variables
+
+Methods
+
+Fitter
+------
+
+Instance Variables
+
+Methods
+
+Parameters
+----------
+
+Optimizers
+----------
+
+Statistics
+----------
 
 
 Implementation
