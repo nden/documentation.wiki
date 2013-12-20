@@ -1,5 +1,3 @@
-.. contents:: Table of Contents
-
 Modeling
 --------
 
@@ -14,33 +12,37 @@ type: Standard Track
 status: Discussion
 
 
-Branches and Pull Requests
---------------------------
-
-https://github.com/astropy/astropy/tree/master/astropy/modeling
-
 Abstract
 --------
 
 This APE proposes adding a modeling framework to Astropy including multivariate  models and fitting routines. It describes the design goals, current implementation and lists features which still need
- to be implemented.
+to be implemented.
 
 Detailed description
 --------------------
 
-The initial motivation for this work was to create a general framework for models on which to base the future generalized WCS package. However, it has been recognized that this framework can be used in many different ways so a major goal is to make it easy to extend by adding new models and fitters.
+The initial motivation for this work was to create a flexible framework for models on which to base the future generalized WCS package. However, it has been recognized that this framework can be used in other ways and the aim is to have eventually a rich set of astrophysical models included as well as. Nevertheless a major goal is to make it easy to extend by users wishing to add new models and fitting routines. 
 
-In this framework models are not tied to fitting routines (called "fitters") explicitly and adding new fitters does not require changing existing models. Furthermore optimization methods (called "optimizers") and statistic methods are independent too and fitters are constructed by combining optimization with statistic methods.
+Requirements and General Design
+-------------------------------
 
-Models can be combined in various ways to create composite models. Because of Input is assigned in a flexible way so that it is possible the dimensions of an input to a model transformation and the dimensions of the result to differ.
+This framework consists of two major subsystems - models and fitting routines - which work together but are independent.
+In this framework models are not explicitly tied to fitting routines (called "fitters") and adding new fitters does not require changing existing models. This is  achieved by a special Parameters class which acts as a mediator between models and fitters. 
+Furthermore optimization methods (called "optimizers") and statistic methods are independent too and fitters are constructed by combining optimization with statistic methods.
 
-The goal is to make it easy to extend and to add new models and fitters. It should be possible to create new models by combining existing ones in various ways. Furthermore there should be a flexible way to assign input to models. Models with constraints and constrained fitting should be supported.
+Models can be combined in various ways to create composite models which can be evaluated or fit to data. Because of the complexity of matching data to the input of composite models, there exists a flexible way to map one to the other.
 
-The models and especially composite models will be used as transforms in the generalized World Coordinate System (WCS) package. For this purpose it should be possible to combine models in series and in parallel and have a way to assign input to models. Fitting may be used in the WCS framework to derive transformations.
+An instance of a model can represent multiple models of the same type by passing multiple sets of parameters to the model initializer ("multidimensional model").
 
-Another use case of the package is fitting astrophysical models to data. It will be possible to fit composite models defined by a model language which supports expressions like model = model1 + model2. The proposed functionality will allow users to add, remove or change parameter constraints interactively.
+For fitting purposes models support various constraints but it's up to the fitter whether these constraints can be supported during fitting.
 
-This will integrate with other Astropy functionality, e.g. Quantities.
+Fitters  provide some estimate (TBD) of the errors associated with fitting.
+
+Models and fitters accept as parameters and input Quantities but internally work with numbers.
+
+The framework should support models implemented in C.
+
+
 
 Implementation
 --------------
@@ -112,6 +114,10 @@ Define and fit a model which is a sum of two gaussians::
     >>> model = models.Custom1DModel(sum_of_gaussians)
     >>> fitter = fitting.NonLinearLSQFitter(model)
     >>> new_model = fitter(x, y)
+
+
+Integration with other packages in Astropy
+------------------------------------------
 
 
 Alternatives
