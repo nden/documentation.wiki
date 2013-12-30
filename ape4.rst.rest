@@ -24,7 +24,7 @@ Detailed description
 The initial motivation for this work was to create a flexible framework for models on which to base the future generalized World Coordinate System (WCS) package. However, it has been recognized that this framework can be used in other ways and the aim is to have eventually a rich set of astrophysical models included as well as. Nevertheless a major goal is to make it easily extendable by users wishing to add new models and fitting routines. 
 
 Requirements and General Design
--------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This framework consists of two major subsystems - models and fitting routines (called "fitters") - which work together but are independent. Models are not explicitly tied to fitters and adding new fitters does not require changing existing models. This is  achieved by a special ``Parameters`` class which acts as a mediator between models and fitters. Furthermore optimization methods (called "optimizers") and statistic methods are independent too and fitters are constructed by combining optimization with statistic methods.
 This minimizes the required changes when adding new models, statistic or optimization methods. 
