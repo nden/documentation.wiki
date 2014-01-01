@@ -15,22 +15,23 @@ status: Discussion
 Abstract
 --------
 
-This APE proposes adding a modeling framework to Astropy including multivariate  models and fitting routines. It describes the design goals, current implementation and lists features which still need
+This APE proposes adding a modeling framework to Astropy including multivariate  models and fitting routines. It describes the design goals and current implementation, and lists features which still need
 to be implemented.
 
 Detailed description
 --------------------
 
-The initial motivation for this work was to create a flexible framework for models on which to base the future generalized World Coordinate System (WCS) package. However, it has been recognized that this framework can be used in other ways and the aim is to have eventually a rich set of astrophysical models included as well as. Nevertheless a major goal is to make it easily extendable by users wishing to add new models and fitting routines. 
+The initial motivation for this work was to create a flexible framework for models and fitting, to serve as the basis for the future generalized World Coordinate System (WCS) package. However, it has been recognized that this framework is potentially useful in a more general way and hence a goal is to provide a design which does not prevent using the package in other ways, e.g. astrophysical model fitting, and with a variety of data types.
+
+The subsection "Requirements And General Design" lists the design goals and the use case which led to them. The subsection "Class Design" describes the major classes and their relations. "Implementation" points to the current implementation. Features which have not been implemented yet are marked as TBI. User API and examples are given in the last subsection.
 
 Requirements and General Design
 -------------------------------
 
-This framework consists of two major subsystems - models and fitting routines (called "fitters") - which work together but are independent. Models are not explicitly tied to fitters and adding new fitters does not require changing existing models. This is  achieved by a special ``Parameters`` class which acts as a mediator between models and fitters. Furthermore optimization methods (called "optimizers") and statistic methods are independent too and fitters are constructed by combining optimization with statistic methods.
-This minimizes the required changes when adding new models, statistic or optimization methods. 
+This framework consists of two major subsystems - models and fitting routines (called "fitters") - which work together but are independent. Models are not explicitly tied to fitters and adding new fitters does not require changing existing models. This is achieved by a special ``Parameters`` class which acts as a mediator between models and fitters. Furthermore optimization and statistic algorithms are independent too and fitters are constructed by combining optimization classes (called "optimizers") with statistic functions. This allows adding new models and fitters without making changes to the existing code, simply by writing functions which evaluate a model, compute statistic or provide an optimization algorithm.
+Although we intend to provide a rich set of models and fitters, users should be able to easily add one if they need to.
 
-Models can be combined in various ways to create composite models which can be evaluated or fit to data.
-Because of the complexity of matching data to the input of composite models, there exists a flexible way to map one to the other. Composite models are useful for solving astrophysical problems. They are also necessary and in the core of the new generalized WCS package. The mapping between data and model input is useful for WCS transformations which require a change in dimensionality, for example a transformation from image to cube.
+In this framework models can be combined in various ways to create composite models which can be evaluated or fit to data. Composite models are useful for solving astrophysical problems. They are also necessary and in the core of the new generalized WCS package. Because of the complexity of matching data to the input of composite models, there exists a flexible way to map one to the other. The mapping between data and model input is useful for WCS transformations which require a change in dimensionality, for example a transformation from image to cube.
 
 An instance of a model can represent multiple models of the same type by passing multiple sets of parameters to the model initializer ("multidimensional model"). An example use case is fitting a polynomial to a pixel row ("up-the-ramp") in a IR ramp observation. Currently fitting of non-linear models is TBI.
 
@@ -38,17 +39,20 @@ For fitting purposes models support various constraints but it's up to the fitte
 
 Fitters  provide some estimate (TBD, TBI) of the errors associated with fitting.
 
-Models and fitters accept as parameters and input Quantities but internally work with numbers.
+Models and fitters accept as parameters and input Quantities but internally work with numbers (TBI).
 
-The framework should support models implemented in C.
+The framework should support models and fitters implemented in C.
+
+Class Design
+------------
 
 There are five modules which implement this functionality:
 
-- core.py contains the base classes of all models
-- fitting.py contains fitters
-- optimizers.py stores optimization methods
-- statistic.py is where statistic functions are stores
-- parameters.py contains `Parameter` and `Parameters` classes
+- `core.py` contains the base classes of all models
+- `fitting.py` contains fitters
+- `optimizers.py` stores optimization methods
+- `statistic.py` is where statistic functions are stores
+- `parameters.py` contains `Parameter` and `Parameters` classes
 
 Their role/implementation is described below in some more detail.
 
