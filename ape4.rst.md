@@ -58,7 +58,7 @@ Model
 -----
 
 Class Variables
-- Parameters (type `~astropy.modeling.parameters.Parameter`) which define the model.
+- Parameters (type ``~astropy.modeling.parameters.Parameter``) which define the model.
 
 Instance Variables
 - Models are initialized by passing parameter values to the initializer 
