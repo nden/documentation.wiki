@@ -1,4 +1,4 @@
-# Modeling
+Modeling
 --------
 
 author: Nadia Dencheva, Erik Bray
@@ -12,20 +12,20 @@ type: Standard Track
 status: Discussion
 
 
-# Abstract
+Abstract
 --------
 
 This APE proposes adding a modeling framework to Astropy including multivariate  models and fitting routines. It describes the design goals and current implementation, and lists features which still need
-to be implemented.
+to be 
 
-# Detailed description
+Detailed description
 --------------------
 
 The initial motivation for this work was to create a flexible framework for models and fitting, to serve as the basis for the future generalized World Coordinate System (WCS) package. However, it has been recognized that this framework is potentially useful in a more general way and hence a goal is to provide a design which does not prevent using the package in other ways, e.g. astrophysical model fitting, and with a variety of data types.
 
 The subsection "Requirements And General Design" lists the design goals and the use case which led to them. The subsection "Class Design" describes the major classes and their relations. "Implementation" points to the current implementation. Features which have not been implemented yet are marked as TBI. User API and examples are given in the last subsection.
 
-## Requirements and General Design
+Requirements and General Design
 -------------------------------
 
 This framework consists of two major subsystems - models and fitting routines (called "fitters") - which work together but are independent. Models are not explicitly tied to fitters and adding new fitters does not require changing existing models. This is achieved by a special ``Parameters`` class which acts as a mediator between models and fitters. Furthermore optimization and statistic algorithms are independent too and fitters are constructed by combining optimization classes (called "optimizers") with statistic functions. This allows adding new models and fitters without making changes to the existing code, simply by writing functions which evaluate a model, compute statistic or provide an optimization algorithm.
