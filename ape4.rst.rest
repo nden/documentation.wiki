@@ -56,6 +56,36 @@ There are five modules which implement this functionality:
 
 Their role/implementation is described below in some more detail.
 
+Composite Models
+----------------
+
+The base class for composite models is `_CompositeModel` which inherits from ParametricModel.
+
+Parameters of composite models are descriptors which point to the parameters of the children models.
+The names of the parameters are a concatenation of the child model parameter name, the name of the
+model and the number of the model in the list of models. For example the parameters of a ``SummedCompositeModel``
+consisting of two ``Gaussian1D`` models are:
+
+['amplitude_Gaussian1D_0', 'mean_Gaussian1D_0', 'stddev_Gaussian1D_0', 'amplitude_Gaussian1D_1', 'mean_Gaussian1D_1', 'stddev_Gaussian1D_1']
+
+
+The following types of composite models will be implemented: `SerialCompositeModel`,
+`SumCompositeModel`, `DifferenceCompositeModel`, `ProductCompositeModel`,
+`DivisionCompositeModel`, `IntegratorModel`.
+
+Similarly to atomic? models, composite models have a ``parameters`` attribute which is implemented
+as a descriptor and acts as a property on the composite model class. The getter property returns a
+stack of all `model.parameters` attribute. The setter property reasign the `parameters`
+attribute of every child model. The `parameters` attribute is what fitters change when a composite
+model is fitted.
+
+Composite models can be fitted if their `fittable` attribute is ``True``. The ``fitable`` attribute
+is set to ``True`` if for all children model `model.fittable` is ``True``.
+Fitting composite models with constraints is supported as well. 
+
+##link to PR 
+
+
 The base class of all models is ``Model``.
 
 Model
