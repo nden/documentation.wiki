@@ -63,11 +63,13 @@ The base class for composite models is `_CompositeModel` which inherits from Par
 
 Parameters of composite models are descriptors which point to the parameters of the children models.
 The names of the parameters are a concatenation of the child model parameter name, the name of the
-model and the number of the model in the list of models. For example the parameters of a ``SummedCompositeModel``
-consisting of two ``Gaussian1D`` models are:
+model and the index of the model in the list of models. For example the names of the parameters of a composite model consisting of two ``Gaussian1D`` models are:
 
 ['amplitude_Gaussian1D_0', 'mean_Gaussian1D_0', 'stddev_Gaussian1D_0', 'amplitude_Gaussian1D_1', 'mean_Gaussian1D_1', 'stddev_Gaussian1D_1']
 
+This scheme works with nested models as well. If I combine the above model with a ``Polynomial1D`` model, the names are:
+
+['amplitude_Gaussian1D_0_SummedCompositeModel_0', 'mean_Gaussian1D_0_SummedCompositeModel_0', 'stddev_Gaussian1D_0_SummedCompositeModel_0', 'amplitude_Gaussian1D_1_SummedCompositeModel_0', 'mean_Gaussian1D_1_SummedCompositeModel_0', 'stddev_Gaussian1D_1_SummedCompositeModel_0', 'c0_Polynomial1D_1', 'c1_Polynomial1D_1']
 
 The following types of composite models will be implemented: `SerialCompositeModel`,
 `SumCompositeModel`, `DifferenceCompositeModel`, `ProductCompositeModel`,
