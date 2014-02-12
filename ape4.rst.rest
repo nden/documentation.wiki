@@ -61,8 +61,7 @@ Their role/implementation is described below in some more detail.
 
 Module `core.py` contains base classes for all models as well classes for composite models.
 
-Model
------
+``Model``
 
 The base class of all models is ``Model``. All models provide access to their parameters through
 properties. Models can have multiple parameter sets, i.e. it is possible to create an instance of a
