@@ -1,5 +1,5 @@
 Modeling
---------
+########
 
 author: Nadia Dencheva, Erik Bray
 
@@ -45,7 +45,7 @@ The framework should support models and fitters implemented in C.
 
 
 Class Design
-############
+------------
 
 There are five modules which implement this functionality:
 
