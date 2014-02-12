@@ -81,40 +81,37 @@ Models implement ``__add__``, ``__mul__``, ``__sub__`` and ``__div__`` methods t
 
 Models are callable classes; calling them evaluates the model.
 
+#TODO: clarify this
 Models accept numbers and quantities as input but internally they work with numbers.
-Astrophysical models define units for their input and output, as well as for their parameters.
+Astrophysical models define default units for their parameters.
+They can be initialized with different units but internally will be converted to the default ones.
+They also define default units for their inputs and outputs. Input with different units will be converted to the default units.
 
 It should be possible to use models implemented in C.
-
-Astrophysical models should be defined in terms of quantities.
 
 Composite Models
 ----------------
 
-The base class for composite models is `_CompositeModel` which inherits from ParametricModel.
+The base class for composite models is ``_CompositeModel``.
 
-Parameters of composite models are descriptors which point to the parameters of the children models.
+Parameters of composite models point to the parameters of their comprising models.
 The names of the parameters are a concatenation of the child model parameter name, the name of the
 model and the index of the model in the list of models. For example the names of the parameters of a composite model consisting of two ``Gaussian1D`` models are:
 
-['amplitude_Gaussian1D_0', 'mean_Gaussian1D_0', 'stddev_Gaussian1D_0', 'amplitude_Gaussian1D_1', 'mean_Gaussian1D_1', 'stddev_Gaussian1D_1']
+``['amplitude_Gaussian1D_0', 'mean_Gaussian1D_0', 'stddev_Gaussian1D_0', 'amplitude_Gaussian1D_1', 'mean_Gaussian1D_1', 'stddev_Gaussian1D_1']``
 
-This scheme works with nested models as well. If I combine the above model with a ``Polynomial1D`` model, the names are:
+This scheme works with nested models as well. The above model combined with a ``Polynomial1D`` model, has the following names for its parameters:
 
-['amplitude_Gaussian1D_0_SummedCompositeModel_0', 'mean_Gaussian1D_0_SummedCompositeModel_0', 'stddev_Gaussian1D_0_SummedCompositeModel_0', 'amplitude_Gaussian1D_1_SummedCompositeModel_0', 'mean_Gaussian1D_1_SummedCompositeModel_0', 'stddev_Gaussian1D_1_SummedCompositeModel_0', 'c0_Polynomial1D_1', 'c1_Polynomial1D_1']
+``['amplitude_Gaussian1D_0_SummedCompositeModel_0', 'mean_Gaussian1D_0_SummedCompositeModel_0', 'stddev_Gaussian1D_0_SummedCompositeModel_0', 'amplitude_Gaussian1D_1_SummedCompositeModel_0', 'mean_Gaussian1D_1_SummedCompositeModel_0', 'stddev_Gaussian1D_1_SummedCompositeModel_0', 'c0_Polynomial1D_1', 'c1_Polynomial1D_1']``
 
-The following types of composite models will be implemented: `SerialCompositeModel`,
-`SumCompositeModel`, `DifferenceCompositeModel`, `ProductCompositeModel`,
-`DivisionCompositeModel`, `IntegratorModel`.
+The following types of composite models will be implemented: ``SerialComposite``,
+``SummedComposite``, ``SubtractedComposite``, ``MultipliedComposite``,
+``DividedComposite``]
 
-Similarly to atomic? models, composite models have a ``parameters`` attribute which is implemented
-as a descriptor and acts as a property on the composite model class. The getter property returns a
-stack of all `model.parameters` attribute. The setter property reasign the `parameters`
-attribute of every child model. The `parameters` attribute is what fitters change when a composite
-model is fitted.
+Similarly to single models, composite models have a ``parameters`` attribute which is used by the fitters to pass the fitted parameters to the model.
 
 Composite models can be fitted if their `fittable` attribute is ``True``. The ``fitable`` attribute
-is set to ``True`` if for all children model `model.fittable` is ``True``.
+is set to ``True`` if for all models in the composite model have their ``fittable`` attribute set to  ``True``.
 Fitting composite models with constraints is supported as well. 
 
 ##link to PR 
