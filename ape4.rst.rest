@@ -13,7 +13,7 @@ status: Discussion
 
 
 Abstract
---------
+========
 
 This APE proposes adding a modeling framework to Astropy including multivariate  models and fitting routines. It describes the design goals and current implementation, and lists features which still need
 to be implemented.
@@ -58,7 +58,7 @@ There are five modules which implement this functionality:
 Their role/implementation is described below in some more detail.
 
 core.py
-^^^^^^^
+
 Composite Models
 ----------------
 
