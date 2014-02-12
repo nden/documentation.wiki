@@ -101,7 +101,7 @@ model and the index of the model in the list of models. For example the names of
 
 This scheme works with nested models as well. The above model combined with a ``Polynomial1D`` model, has the following names for its parameters:
 
-``['amplitude_Gaussian1D_0_SummedCompositeModel_0', 'mean_Gaussian1D_0_SummedCompositeModel_0', 'stddev_Gaussian1D_0_SummedCompositeModel_0', 'amplitude_Gaussian1D_1_SummedCompositeModel_0', 'mean_Gaussian1D_1_SummedCompositeModel_0', 'stddev_Gaussian1D_1_SummedCompositeModel_0', 'c0_Polynomial1D_1', 'c1_Polynomial1D_1']``
+[``amplitude_Gaussian1D_0_SummedCompositeModel_0``, ``mean_Gaussian1D_0_SummedCompositeModel_0``, ``stddev_Gaussian1D_0_SummedCompositeModel_0``, ``amplitude_Gaussian1D_1_SummedCompositeModel_0``, ``mean_Gaussian1D_1_SummedCompositeModel_0``, ``stddev_Gaussian1D_1_SummedCompositeModel_0``, ``c0_Polynomial1D_1``, ``c1_Polynomial1D_1``]
 
 The following types of composite models will be implemented: ``SerialComposite``,
 ``SummedComposite``, ``SubtractedComposite``, ``MultipliedComposite``,
