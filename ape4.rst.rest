@@ -116,6 +116,7 @@ Fitting composite models with constraints is supported as well.
 ##link to PR 
 
 
+**fitting.py**
 
 Fitter
 ------
