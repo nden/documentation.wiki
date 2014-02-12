@@ -56,7 +56,7 @@ There are five modules which implement this functionality:
 
 Their role/implementation is described below in some more detail.
 
-1. core.py
+1.core.py
 
 Composite Models
 ----------------
