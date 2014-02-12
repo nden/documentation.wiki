@@ -19,7 +19,7 @@ This APE proposes adding a modeling framework to Astropy including multivariate 
 to be implemented.
 
 Detailed description
---------------------
+====================
 
 The initial motivation for this work was to create a flexible framework for models and fitting, to serve as the basis for the future generalized World Coordinate System (WCS) package. However, it has been recognized that this framework is potentially useful in a more general way and hence a goal is to provide a design which does not prevent using the package in other ways, e.g. astrophysical model fitting with a variety of data types.
 
