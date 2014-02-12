@@ -59,7 +59,7 @@ Their role/implementation is described below in some more detail.
 
 **core.py**
 
-Module core.py contains all base model classes. The base class of all models is ``Model``.
+Module `core.py` contains all base model classes. The base class of all models is ``Model``.
 
 Composite Models
 ----------------
