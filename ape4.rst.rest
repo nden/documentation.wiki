@@ -89,8 +89,7 @@ They also define default units for their inputs and outputs. Input with differen
 
 It should be possible to use models implemented in C.
 
-Composite Models
-----------------
+``_CompositeModel``
 
 The base class for composite models is ``_CompositeModel``.
 
