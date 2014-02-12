@@ -16,12 +16,12 @@ Abstract
 --------
 
 This APE proposes adding a modeling framework to Astropy including multivariate  models and fitting routines. It describes the design goals and current implementation, and lists features which still need
-to be 
+to be implemented.
 
 Detailed description
 --------------------
 
-The initial motivation for this work was to create a flexible framework for models and fitting, to serve as the basis for the future generalized World Coordinate System (WCS) package. However, it has been recognized that this framework is potentially useful in a more general way and hence a goal is to provide a design which does not prevent using the package in other ways, e.g. astrophysical model fitting, and with a variety of data types.
+The initial motivation for this work was to create a flexible framework for models and fitting, to serve as the basis for the future generalized World Coordinate System (WCS) package. However, it has been recognized that this framework is potentially useful in a more general way and hence a goal is to provide a design which does not prevent using the package in other ways, e.g. astrophysical model fitting with a variety of data types.
 
 The subsection "Requirements And General Design" lists the design goals and the use case which led to them. The subsection "Class Design" describes the major classes and their relations. "Implementation" points to the current implementation. Features which have not been implemented yet are marked as TBI. User API and examples are given in the last subsection.
 
@@ -33,9 +33,9 @@ Although we intend to provide a rich set of models and fitters, users should be 
 
 In this framework models can be combined in various ways to create composite models which can be evaluated or fit to data. Composite models are useful for solving astrophysical problems. They are also necessary and in the core of the new generalized WCS package. Because of the complexity of matching data to the input of composite models, there exists a flexible way to map one to the other. The mapping between data and model input is useful for WCS transformations which require a change in dimensionality, for example a transformation from image to cube.
 
-An instance of a model can represent multiple models of the same type by passing multiple sets of parameters to the model initializer ("multidimensional model"). An example use case is fitting a polynomial to a pixel row ("up-the-ramp") in a IR ramp observation. Currently fitting of non-linear models is TBI.
+An instance of a model can represent multiple models of the same type by passing multiple sets of parameters to the model initializer ("multi-dimensional model"). An example use case is fitting a polynomial to a pixel row ("up-the-ramp") in a IR ramp observation. Currently fitting of multi-dimensional non-linear models is TBI.
 
-For fitting purposes models support various constraints but it's up to the fitter whether these constraints can be supported during fitting.
+For fitting purposes models support various constraints but it's up to the optimizer whether these constraints can be supported during fitting.
 
 Fitters  provide some estimate (TBD, TBI) of the errors associated with fitting.
 
