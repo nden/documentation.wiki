@@ -97,7 +97,7 @@ Parameters of composite models point to the parameters of their comprising model
 The names of the parameters are a concatenation of the child model parameter name, the name of the
 model and the index of the model in the list of models. For example the names of the parameters of a composite model consisting of two ``Gaussian1D`` models are:
 
-``['amplitude_Gaussian1D_0', 'mean_Gaussian1D_0', 'stddev_Gaussian1D_0', 'amplitude_Gaussian1D_1', 'mean_Gaussian1D_1', 'stddev_Gaussian1D_1']``
+[``amplitude_Gaussian1D_0``, ``mean_Gaussian1D_0``, ``stddev_Gaussian1D_0``, ``amplitude_Gaussian1D_1``, ``mean_Gaussian1D_1``, ``stddev_Gaussian1D_1``]
 
 This scheme works with nested models as well. The above model combined with a ``Polynomial1D`` model, has the following names for its parameters:
 
@@ -105,7 +105,7 @@ This scheme works with nested models as well. The above model combined with a ``
 
 The following types of composite models will be implemented: ``SerialComposite``,
 ``SummedComposite``, ``SubtractedComposite``, ``MultipliedComposite``,
-``DividedComposite``]
+``DividedComposite``.
 
 Similarly to single models, composite models have a ``parameters`` attribute which is used by the fitters to pass the fitted parameters to the model.
 
