@@ -79,7 +79,7 @@ optimization algorithms. Models maintain references to ``last_fitter`` and ``def
 
 Models implement ``__add__``, ``__mul__``, ``__sub__`` and ``__div__`` methods to allow for creating composite models by using arithmetic operators. For example, ``model = model1 + model2 * model3`` creates a ``SummedComposite`` model, consisting of ``model1`` and a ``MultipliedComposite``. 
 
-Models are callable classes; calling them evaluates the model.
+Models are callable classes. They are initialized by passing values for the parameters. Calling the instance evaluates the model.
 
 #TODO: clarify this
 Models accept numbers and quantities as input but internally they work with numbers.
@@ -116,30 +116,6 @@ Fitting composite models with constraints is supported as well.
 ##link to PR 
 
 
-The base class of all models is ``Model``.
-
-Model
------
-
-Class Variables
-- Parameters (type ``~astropy.modeling.parameters.Parameter``) which define the model.
-
-Instance Variables
-- Models are initialized by passing parameter values to the initializer 
-  These are used to evaluate the model or as initial guess if the model is fit to data.
-- `parameters` atribute which is a flat array of the parameter values used in the approximation by fitters
-- `liner` : boolean indicates if a model is linear in a regression sense
-- `n_inputs1 : int
-     specifies the number of inputs the model `eval` method takes.
-- `n_outputs` : int
-     specifies the nunmber of outputs the model's `eval` method returns
-- `fittable` : boolean
-     indicates if a model is fittable or not
--`param_dim` : int
-     Number of models of the same type a particular model instance represent
-- param_sets: array of shape (len(model.parameters), model.param_dim)
-
-Methods
 
 Fitter
 ------
