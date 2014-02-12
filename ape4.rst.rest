@@ -43,7 +43,7 @@ Models and fitters accept as parameters and input Quantities but internally work
 
 The framework should support models and fitters implemented in C.
 
-############
+
 Class Design
 ############
 
