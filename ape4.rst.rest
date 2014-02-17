@@ -1,7 +1,7 @@
 Modeling
 ########
 
-author: Nadia Dencheva, Erik Bray
+author: Nadia Dencheva, Erik Bray, Perry Greenfield
 
 date-created: 2013 October 14
 
@@ -66,12 +66,18 @@ Module `core.py` contains base classes for all models as well as classes for com
 The base class of all models is ``Model``. All models provide access to their parameters through
 properties. Models can have multiple parameter sets, i.e. it is possible to create an instance of a
 model representing the same type of model but with different parameters, i.e. multiple models. This 
-is controlled by the ``model_dim`` attribute. Models also maintain ``param_sets`` attribute which is an
+is controlled by the boolean ``n_model`` attribute. Models also maintain ``param_sets`` attribute which is an
 array of shape (``len(model.parameters)``, ``model_dim``) and is used to evaluate the model. Models can be
 linear or non-linear in regression sense (``linear`` attribute). Some can be fit, some cannot
 (``fittable`` attribute). Models define the number of inputs (``n_inputs``) and outputs (``n_outputs``)
 they expect.
 
+```
+gauss1 = models.Gaussian1D(amplitude=[10.2, 11.3], mean=[5.4, 34.2], stddev=[.4, 1.1], n_models=True)
+print(gauss1.param_sets)
+np.array([[10.2, 5.4, 0.4],
+          [11.3, 34.2, 1.1]])
+```
 The base class of fittable models is ``ParametricModel``. It maintains a ``parameters`` attribute which
 is a flattened array of all model parameters, used to communicate with fitters. When possible models
 have a ``fit_deriv`` method which provides an analytical derivative of the model used by
