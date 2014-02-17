@@ -190,7 +190,8 @@ https://github.com/astropy/astropy/pull/1086
 Backward compatibility
 ----------------------
 
-N/A
+Modeling was released in astropy v 0.3 with the condition that the release 0.4 will 
+change the API and break backward compatibility..
 
 Decision Rationale
 ------------------
