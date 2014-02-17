@@ -70,7 +70,7 @@ is controlled by the boolean ``n_model`` attribute. Models also maintain ``param
 array of shape (``len(model.parameters)``, ``model_dim``) and is used to evaluate the model. Models can be
 linear or non-linear in regression sense (``linear`` attribute). Some can be fit, some cannot
 (``fittable`` attribute). Models define the number of inputs (``n_inputs``) and outputs (``n_outputs``)
-they expect.
+they expect. Models are initialized by passing values for the parameters. 
 
 ```
 gauss1 = models.Gaussian1D(amplitude=[10.2, 11.3], mean=[5.4, 34.2], stddev=[.4, 1.1], n_models=True)
@@ -91,7 +91,7 @@ optimization algorithms. Models maintain references to ``last_fitter`` and ``def
 
 Models implement ``__add__``, ``__mul__``, ``__sub__`` and ``__div__`` methods to allow for creating composite models by using arithmetic operators. For example, ``model = model1 + model2 * model3`` creates a ``SummedComposite`` model, consisting of ``model1`` and a ``MultipliedComposite``. 
 
-Models are callable classes. They are initialized by passing values for the parameters. Calling the instance evaluates the model.
+Models are callable classes. Calling the instance evaluates the model.
 
 #TODO: clarify this
 Models accept numbers and quantities as input but internally they work with numbers.
@@ -99,9 +99,7 @@ Astrophysical models define default units for their parameters.
 They can be initialized with different units but internally will be converted to the default ones.
 They also define default units for their inputs and outputs. Input with different units will be converted to the default units.
 
-It should be possible to use models implemented in C.
-
-``_CompositeModel``
+https://github.com/astropy/astropy/pull/1796
 
 The base class for composite models is ``_CompositeModel``.
 
@@ -125,15 +123,25 @@ Composite models can be fitted if their `fittable` attribute is ``True``. The ``
 is set to ``True`` if for all models in the composite model have their ``fittable`` attribute set to  ``True``.
 Fitting composite models with constraints is supported as well. 
 
-##link to PR 
-
+https://github.com/astropy/astropy/issues/1054
 
 **fitting.py**
 
 Fitter
 ------
 
-Instance Variables
+Fitters are composed of optimization methods (optimizers) and statistic functions.
+The base class ``Fitter`` defines a default ``errorfunc``
+to be minimized by the optimizer. ``errorfunc`` deals with constraints and calls the 
+statistic function.
+Fitters are implemented as callable classes. In addition
+to the data to fit, the ``__call__`` method takes an instance of
+`~astropy.modeling.core.ParametricModel` as input, and returns a copy
+of the model with its parameters determined by the optimizer. Other optimizer specific 
+arguments are also passed through the ``_-call__`` method.
+
+**optimization.py**
+
 
 Methods
 
