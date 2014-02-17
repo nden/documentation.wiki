@@ -127,8 +127,7 @@ https://github.com/astropy/astropy/issues/1054
 
 **fitting.py**
 
-Fitter
-------
+``Fitter``
 
 Fitters are composed of optimization methods (optimizers) and statistic functions.
 The base class ``Fitter`` defines a default ``errorfunc``
@@ -138,70 +137,16 @@ Fitters are implemented as callable classes. In addition
 to the data to fit, the ``__call__`` method takes an instance of
 `~astropy.modeling.core.ParametricModel` as input, and returns a copy
 of the model with its parameters determined by the optimizer. Other optimizer specific 
-arguments are also passed through the ``_-call__`` method.
+arguments are also passed through the ``__call__`` method.
 
-**optimization.py**
+Optimizers are stored in **optimization.py**. Currently optimizers are wrappers 
+around ``scsipy.optimize`` functions.
 
-
-Methods
-
-Parameters
-----------
-
-Optimizers
-----------
-
-Statistics
-----------
+Statistic functions are implemented in **statistic.py**.
 
 
-Implementation
---------------
-This section describes the current implementation in master.
 
-Design
-******
 
-There are three core modules which implement this functionality:
-
-- core.py contains the base classes of all models
-- fitting.py contains the base class for all fitters
-- parameters.py contains `Parameter` and `Parameters` classes
-
-Their role/implementation is described below. 
-
-The base class of all models is ``Model``.
-
-https://github.com/astropy/astropy/blob/master/astropy/modeling/core.py#L167
-
-It is an abstract base class which takes as
-arguments a list of parameter names, number of inputs, number of outputs and the
-number of parameter sets in the model. Models which are not fittable should subclass
-``Model``. For each parameter in the parameter list ``Model`` attaches a property to the subclass.
-Model also defines a ``param_sets`` property which returns an array of the current
-values of all parameters with each set in a column.
-
-Fittable models subclass ``ParametricModel`` or one of its derivative classes
-``Parametric1DModel``
-
-https://github.com/astropy/astropy/blob/master/astropy/modeling/core.py#L912
-
-or ``Parametric2DModel``.
-
-https://github.com/astropy/astropy/blob/master/astropy/modeling/core.py#L957
-
-There is also a helper class ``Custom1DModel``
-
-https://github.com/astropy/astropy/blob/master/astropy/modeling/functional_models.py#L1096
-
-which is meant to facilitate creating models from user defined functions.
-
-The ``Parameters`` class is what makes the link between models and fitters. 
-
-https://github.com/astropy/astropy/blob/master/astropy/modeling/parameters.py#L310
-
-It is a flat list of a model's fit parameters. A fitter takes a model as input and modifies the
-list of parameters.
 
 User API
 ********
@@ -230,7 +175,7 @@ Define and fit a model which is a sum of two gaussians::
 Integration with other packages in Astropy
 ------------------------------------------
 
-
+Modeling will support defining models in terms of ``Quantities``.
 Alternatives
 ------------
 
