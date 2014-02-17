@@ -79,7 +79,13 @@ np.array([[10.2, 5.4, 0.4],
           [11.3, 34.2, 1.1]])
 ```
 The base class of fittable models is ``ParametricModel``. It maintains a ``parameters`` attribute which
-is a flattened array of all model parameters, used to communicate with fitters. When possible models
+is a flattened array of all model parameters, used to communicate with fitters. 
+
+```
+print(gauss1.parameters)
+[10.2, 5.4, 0.4, 11.3, 34.2, 1.1]
+```
+When possible models
 have a ``fit_deriv`` method which provides an analytical derivative of the model used by
 optimization algorithms. Models maintain references to ``last_fitter`` and ``default_fitter``.
 
