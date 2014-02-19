@@ -108,7 +108,6 @@ Some other attributes of models include:
 ``n_inputs`` and ``n_outputs`` (int) : number of inputs and number of outputs
 
 
-
 The base class of fittable models is ``ParametricModel``. It has a ``parameters`` attribute which
 is a flattened array of all model parameters, used to communicate with fitters. 
 
