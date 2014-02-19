@@ -89,8 +89,10 @@ print(gauss1._model_dim)
 ```
 Some other attributes of models include:
 
-``linear`` (bool) : indicates if a model is linear or non-linear in regression sense.
-``fittable`` (bool) : indicates if a model can be fit or not.
+``linear`` (bool) : indicates if a model is linear or non-linear in regression sense
+
+``fittable`` (bool) : indicates if a model can be fit or not
+
 ``n_inputs`` and ``n_outputs`` (int) : number of inputs and number of outputs
 
 
