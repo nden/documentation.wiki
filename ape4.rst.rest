@@ -87,6 +87,16 @@ print(gauss1.param_sets)
 print(gauss1._model_dim)
 2
 ```
+
+An ``InputParameterError`` is raised if the individual parameters have different lengths.
+
+Parameters of mixed types are supported, for example
+
+```
+model = MyModel(param1=np.array([[1,2], [3,4]]), param2=2.3)
+```
+creates a model with two parameters, one of them is an array and the other one is a scalar.
+
 Some other attributes of models include:
 
 ``param_names`` (list of strings) : names of parameters of a model
