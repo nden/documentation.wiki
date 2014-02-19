@@ -89,6 +89,8 @@ print(gauss1._model_dim)
 ```
 Some other attributes of models include:
 
+``param_names`` (list of strings) : names of parameters of a model
+
 ``linear`` (bool) : indicates if a model is linear or non-linear in regression sense
 
 ``fittable`` (bool) : indicates if a model can be fit or not
@@ -97,16 +99,18 @@ Some other attributes of models include:
 
 
 
-The base class of fittable models is ``ParametricModel``. It maintains a ``parameters`` attribute which
+The base class of fittable models is ``ParametricModel``. It has a ``parameters`` attribute which
 is a flattened array of all model parameters, used to communicate with fitters. 
 
 ```
 print(gauss1.parameters)
 [10.2, 5.4, 0.4, 11.3, 34.2, 1.1]
 ```
-When possible models
-have a ``fit_deriv`` method which provides an analytical derivative of the model used by
-optimization algorithms. Models maintain references to ``last_fitter`` and ``default_fitter``.
+
+Models define an ``eval`` function which performs the evaluation.
+
+When possible models define a ``fit_deriv`` function, which provides an analytical derivative 
+of the model with respect to the parameters, used by optimization algorithms. Models maintain references to ``last_fitter`` and ``default_fitter``.
 
 Models implement ``__add__``, ``__mul__``, ``__sub__`` and ``__div__`` methods to allow for creating composite models by using arithmetic operators. For example, ``model = model1 + model2 * model3`` creates a ``SummedComposite`` model, consisting of ``model1`` and a ``MultipliedComposite``. 
 
