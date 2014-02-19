@@ -162,22 +162,19 @@ https://github.com/astropy/astropy/issues/1054
 ``Fitter``
 
 Fitters are composed of optimization methods (optimizers) and statistic functions.
-The base class ``Fitter`` defines a default ``errorfunc``
-to be minimized by the optimizer. ``errorfunc`` deals with constraints and calls the 
+The base class ``Fitter`` defines a default ``objective_function``
+to be minimized by the optimizer. ``objective_function`` deals with constraints and calls the 
 statistic function.
 Fitters are implemented as callable classes. In addition
 to the data to fit, the ``__call__`` method takes an instance of
 `~astropy.modeling.core.ParametricModel` as input, and returns a copy
-of the model with its parameters determined by the optimizer. Other optimizer specific 
+of the model with its parameters determined by the optimizer. Other optimizer or statistic specific 
 arguments are also passed through the ``__call__`` method.
 
 Optimizers are stored in **optimization.py**. Currently optimizers are wrappers 
 around ``scsipy.optimize`` functions.
 
 Statistic functions are implemented in **statistic.py**.
-
-
-
 
 
 User API
@@ -208,22 +205,15 @@ Integration with other packages in Astropy
 ------------------------------------------
 
 Modeling will support defining models in terms of ``Quantities``.
+
 Alternatives
 ------------
-
-This section describes an alternative API and implementation.
-
-Branches and Pull Requests for Alternatives
--------------------------------------------
-
-https://github.com/astropy/astropy/pull/1086
-
 
 Backward compatibility
 ----------------------
 
-Modeling was released in astropy v 0.3 with the condition that the release 0.4 will 
-change the API and break backward compatibility..
+Modeling was released in astropy v 0.3 with the condition that the version in astropy 0.4 will 
+change the API and break backward compatibility without the need to use formal deprecation.
 
 Decision Rationale
 ------------------
