@@ -121,6 +121,11 @@ Models define an ``eval`` function which performs the evaluation.
 When possible models define a ``fit_deriv`` function, which provides an analytical derivative 
 of the model with respect to the parameters, used by optimization algorithms. Models maintain references to ``last_fitter`` and ``default_fitter``.
 
+When possible models define a function (``inverse``) which returns an object performing the inverse transformation. The base class ``Model`` has a function ``invert`` which implements an iterative inverse transformation if an analytical one is not available.
+
+The base class has a method ``integrate`` which raises a ``NotImplementedError``. Models which have 
+an analytical integral may override this method.
+
 Models implement ``__add__``, ``__mul__``, ``__sub__`` and ``__div__`` methods to allow for creating composite models by using arithmetic operators. For example, ``model = model1 + model2 * model3`` creates a ``SummedComposite`` model, consisting of ``model1`` and a ``MultipliedComposite``. 
 
 Models are callable classes. Calling the instance evaluates the model.
