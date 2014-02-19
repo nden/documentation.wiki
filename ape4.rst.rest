@@ -63,21 +63,38 @@ Module `core.py` contains base classes for all models as well as classes for com
 
 ``Model``
 
-The base class of all models is ``Model``. All models provide access to their parameters through
-properties. Models can have multiple parameter sets, i.e. it is possible to create an instance of a
-model representing the same type of model but with different parameters, i.e. multiple models. This 
-is controlled by the boolean ``n_model`` attribute. Models also maintain ``param_sets`` attribute which is an
-array of shape (``len(model.parameters)``, ``model_dim``) and is used to evaluate the model. Models can be
-linear or non-linear in regression sense (``linear`` attribute). Some can be fit, some cannot
-(``fittable`` attribute). Models define the number of inputs (``n_inputs``) and outputs (``n_outputs``)
-they expect. Models are initialized by passing values for the parameters. 
+The base class of all models is ``Model``. Models are defined by their parameters and a function, called ``eval`` which evaluates the model. They are initialized by passing values to the parameters. All models provide access to their parameters through properties. 
+
+```
+gauss = models.Gaussian1D(amplitude=10.1, mean=3.4, stddev=1.2)
+print(gauss.amplitude)
+Parameter('amplitude', value=10.1)
+```
+
+Models can have multiple parameter sets, i.e. it is possible to create an instance of a
+model representing multiple models of the same type but with different parameters. This 
+is controlled by the boolean ``n_model`` attribute (default value is False). Internally models
+have an attribute ``model_dim`` with a default value of 1. When ``n_model`` is True, the length of 
+each parameter determines ``model_dim``.
 
 ```
 gauss1 = models.Gaussian1D(amplitude=[10.2, 11.3], mean=[5.4, 34.2], stddev=[.4, 1.1], n_models=True)
 print(gauss1.param_sets)
-np.array([[10.2, 5.4, 0.4],
-          [11.3, 34.2, 1.1]])
+[[  1.   10.1]
+ [  1.    3.4]
+ [  1.    1.2]]
+
+print(gauss1._model_dim)
+2
 ```
+Some other attributes of models include:
+
+``linear`` (bool) : indicates if a model is linear or non-linear in regression sense.
+``fittable`` (bool) : indicates if a model can be fit or not.
+``n_inputs`` and ``n_outputs`` (int) : number of inputs and number of outputs
+
+
+
 The base class of fittable models is ``ParametricModel``. It maintains a ``parameters`` attribute which
 is a flattened array of all model parameters, used to communicate with fitters. 
 
