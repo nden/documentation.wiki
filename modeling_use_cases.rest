@@ -2,7 +2,8 @@ Parameters
 ##########
 
 ```
-ar = np.array([[1,2], [3,4]])
+As a convenience
+ar = np.array([[1, 2], [3, 4]])
 ```
 
 Valid examples:
@@ -19,13 +20,16 @@ model = MyModel(par1=[ar1, ar1], par2=[2,3], param_dim=2)
 
 All parameters may be iterable
 
-This creates one model
+3. This creates one model
 ```
 model = MyModel(par1=ar, par2=[[2,3],[4,5]] param_dim=1)
 ```
 
-This creates two models - model1 with parameters (par1=[1, 2] and par2 = [20, 30]) and model2 with parameters(par1=[3, 4] and par2=[40, 50])
+4. This creates two models - model1 with parameters (par1=[1, 2] and par2 = [20, 30]) and model2 with parameters(par1=[3, 4] and par2=[40, 50])
 ```
 model = MyModel(par1=ar1, par2=[[20, 30],[40, 50]] param_dim=2)
+model1: par1 = [1, 2], par2 = [20, 30]
+model2: par1 = [3, 4], par2 = [40, 50]
 ```
+
 
