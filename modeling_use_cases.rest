@@ -1,5 +1,5 @@
 Model Initialization
-####################
+--------------------
 
 ```
 As a convenience
