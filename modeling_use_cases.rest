@@ -1,12 +1,11 @@
-Parameters
-##########
+Model initialization
+####################
 
 ```
 As a convenience
 ar = np.array([[1, 2], [3, 4]])
 ```
 
-Valid examples:
 
 1. Create a model with one array parameter and one int parameter (example - affine transform)
 ```
@@ -22,12 +21,15 @@ All parameters may be iterable
 
 3. This creates one model
 ```
-model = MyModel(par1=ar, par2=[[2,3],[4,5]] param_dim=1)
+model = MyModel(par1=[[1, 2], [3, 4]], par2=[[2,3],[4,5]] param_dim=1)
 ```
 
-4. This creates two models - model1 with parameters (par1=[1, 2] and par2 = [20, 30]) and model2 with parameters(par1=[3, 4] and par2=[40, 50])
+4. This creates two models 
 ```
-model = MyModel(par1=ar1, par2=[[20, 30],[40, 50]] param_dim=2)
+model = MyModel(par1=[[1, 2], [3, 4]], par2=[[20, 30],[40, 50]] param_dim=2)
+
+with parameters
+
 model1: par1 = [1, 2], par2 = [20, 30]
 model2: par1 = [3, 4], par2 = [40, 50]
 ```
