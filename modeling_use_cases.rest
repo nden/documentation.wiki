@@ -44,5 +44,6 @@ model = MyModel(par1=[[1, 2], [3, 4]], par2=1, param_dim=2)
 
 6. `par1` is not of length 2
 ```
-model = MyModel(par1=[[1, 2, 3], par2=[1, 1], param_dim=2)
+model = MyModel(par1=[1, 2, 3], par2=[1, 1], param_dim=2)
 ```
+
