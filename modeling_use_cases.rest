@@ -49,3 +49,31 @@ model = MyModel(par1=[[1, 2], [3, 4]], par2=1, param_dim=2)
 model = MyModel(par1=[1, 2, 3], par2=[1, 1], param_dim=2)
 ```
 
+Model Evaluation
+----------------
+
+The evaluation depends on the input dimensions and the number of parameter
+sets but in general normal broadcasting rules apply.
+For example:
+
+```
+x = np.linspace(-5, 5, 8)
+y = np.linspace(-5, 5, 10)
+xx, yy = np.meshgrid(x, y)
+```
+
+- A model with one parameter set works with input in any dimensionality
+
+```
+gauss = models.Gaussian1D(amplitude=[10]*8, mean=np.linspace(-4, 4, 8), stddev=[1]*8)
+```
+- A model with N parameter sets works with 2D arrays of shape (M, N).
+  A parameter set is applied to each column.
+
+- A model with N parameter sets works with multidimensional arrays if the
+  shape of the input array is (N, M, P). A parameter set is applied to each plane.
+
+In all these cases the output has the same shape as the input.
+
+- A model with N parameter sets works with 1D input arrays. The shape
+  of the output is (M, N)
