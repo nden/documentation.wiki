@@ -34,8 +34,7 @@ model1: par1 = [1, 2], par2 = [20, 30]
 model2: par1 = [3, 4], par2 = [40, 50]
 ```
 
-The length of all parameters should be the same and equal to `param_dim`.
-Examples 5 and 6 are not a valid initialization.
+The length of all parameters should be the same and equal to ``param_dim``. Examples 5 and 6 are not a valid initialization.
 
 5. `par2` is not of length 2
 ```
