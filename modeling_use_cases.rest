@@ -62,7 +62,17 @@ y = np.linspace(-5, 5, 10)
 xx, yy = np.meshgrid(x, y)
 ```
 
-- A model with one parameter set works with input in any dimensionality
+- A model with one parameter set works with input with any shape
+
+```
+gauss = models.Gaussian1D(amplitude=10, mean=2, stddev=1)
+result = gauss(x)
+result.shape
+(8,)
+result = gauss(xx)
+print result.shape
+(10, 8)
+```
 
 ```
 gauss = models.Gaussian1D(amplitude=[10]*8, mean=np.linspace(-4, 4, 8), stddev=[1]*8)
