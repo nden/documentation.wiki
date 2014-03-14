@@ -2,17 +2,18 @@ Model Initialization
 --------------------
 
 ```
-As a convenience
 ar = np.array([[1, 2], [3, 4]])
 ```
 
 
 1. Create a model with one array parameter and one int parameter (example - affine transform)
+
 ```
 model = MyModel(par1=ar, par2=2)
 ```
 
 2. Same as above but with multiple parameter sets, e.g.
+
 ```
 model = MyModel(par1=[ar1, ar1], par2=[2,3], param_dim=2)
 ```
