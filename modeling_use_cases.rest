@@ -55,7 +55,6 @@ Model Evaluation
 
 The evaluation depends on the input dimensions and the number of parameter
 sets but in general normal broadcasting rules apply.
-For example:
 
 ```
 x = np.linspace(-5, 5, 8)
@@ -63,7 +62,7 @@ y = np.linspace(-5, 5, 10)
 xx, yy = np.meshgrid(x, y)
 ```
 
-- A model with one parameter set works with input with any shape
+- A model with one parameter set works with 1D and 2D input
 
 ```
 gauss = models.Gaussian1D(amplitude=10, mean=2, stddev=1)
@@ -75,11 +74,11 @@ print result.shape
 (10, 8)
 ```
 
+- A model with N parameter sets works with 2D arrays of shape (M, N). Each column is evaluated with a different parameter set.
+
 ```
 gauss = models.Gaussian1D(amplitude=[10]*8, mean=np.linspace(-4, 4, 8), stddev=[1]*8)
 ```
-- A model with N parameter sets works with 2D arrays of shape (M, N).
-  A parameter set is applied to each column.
 
 - A model with N parameter sets works with multidimensional arrays if the
   shape of the input array is (N, M, P). A parameter set is applied to each plane.
