@@ -87,3 +87,35 @@ In all these cases the output has the same shape as the input.
 4. A model with N parameter sets works with 1D input arrays. The shape of the output is (M, N).
 
 
+Other features of models
+------------------------
+
+1. If possible fittable models have a `fit_deriv` method which returns the analytic derivative with respect to parameters.
+
+2. If possible models have `inverse` method which returns the analytical inverse of the model.
+
+3. The base class model haas an `invert` method which returns the iterative inverse of the model.
+
+4. Models have `sampleset` property .
+
+5. Models have a `meta` attribute.
+
+6. Models define arithmetic operators to be used in combining them.
+
+Composite Models
+----------------
+
+1. Need to be able to combine models using arithmetic operators. Need a SerialCompositeModel.
+
+2. Need to handle constraints.
+
+3. Need to be able to fit composite models (also with constraints). 
+
+Fitters
+-------
+
+1. Fitters combine optimizers and statistic functions. A user should be able to easily change the statistic function and use the same optimizer and vice versa.PR#1914
+
+2. The code should be general enough to be able to add different statistics. I think `wstat` is a good test for this. See PR#1914 
+
+3. Fitters should provide some estimate of the fit error (TBD)
