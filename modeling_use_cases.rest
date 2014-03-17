@@ -111,7 +111,7 @@ Composite Models
 
 3. Need to be able to fit composite models (also with constraints). 
 
-4. Composite models currently take an `inmap` and `outmap` arguments to enable working with `LabeledInput` objects. After using this for a while I think it' stoo clumsy and inconvenient. A better approach which I intended to try is to have a `DimMapping` object (or some other name) which stores and keeps track of the dimensions of a composite model. It also knows whisch dimensions "disappear" and may keep track of intermediate products if needed for the inverse. I think this also may be a better way to handle inverse composite models.
+4. Composite models currently take an `inmap` and `outmap` arguments to enable working with `LabeledInput` objects. After using this for a while I think it' stoo clumsy and inconvenient. A better approach which I intended to try may be to have composite models take an optional `DimMapping` (or some other name) argument which is an object that stores and keeps track of the dimensions of a composite model. It also knows which dimensions "disappear" and may keep track of intermediate products if needed for the inverse. I think this also may be a better way to handle inverse of composite models.
 
 Fitters
 -------
