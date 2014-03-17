@@ -2,20 +2,20 @@ Model Initialization
 --------------------
 
 ```
-ar = np.array([[1, 2], [3, 4]])
+array_par = np.array([[1, 2], [3, 4]])
 ```
 
 
 1. Create a model with one array parameter and one int parameter (example - affine transform)
 
 ```
-model = MyModel(par1=ar, par2=2)
+model = MyModel(par1=array_par, par2=2)
 ```
 
 2. Same as above but with multiple parameter sets, e.g.
 
 ```
-model = MyModel(par1=[ar1, ar1], par2=[2,3], param_dim=2)
+model = MyModel(par1=[array_par, array_par], par2=[2,3], param_dim=2)
 ```
 
 All parameters may be iterable
@@ -38,13 +38,13 @@ model2: par1 = [3, 4], par2 = [40, 50]
 The length of all parameters should be the same and equal to ``param_dim``. 
 Examples 5 and 6 are not a valid initialization.
 
-5. par2 is not of length 2
+5. error - `par2` is not of length 2
 
 ```
 model = MyModel(par1=[[1, 2], [3, 4]], par2=1, param_dim=2)
 ```
 
-6. par1 is not of length 2
+6. error - `par1` is not of length 2
 
 ```
 model = MyModel(par1=[1, 2, 3], par2=[1, 1], param_dim=2)
