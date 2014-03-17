@@ -58,6 +58,13 @@ model = MyModel(par1=[1, 2, 3], par2=[1, 1], param_dim=2)
 gauss = Gaussian1D(amplitude=[10, 11], mean=1, stddev=2, param_dim=1)
 ```
 
+Support for the following cases is not important:
+
+- Parameter sets of any higher dimensionality than 1
+
+- Broadcasting of supplied parameters to match other parameter lengths
+
+
 Model Evaluation
 ----------------
 
