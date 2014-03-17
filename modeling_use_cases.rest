@@ -1,6 +1,8 @@
 Model Initialization
 --------------------
 
+This part of the document lists valid and invalid ways to initialize a model. It is intended to illustrate what needs to be supported and not to state how this will be implemented or what the user API will be. 
+
 ```
 array_par = np.array([[1, 2], [3, 4]])
 ```
@@ -111,13 +113,16 @@ Other features of models
 Composite Models
 ----------------
 
-1. Need to be able to combine models using arithmetic operators. Need a SerialCompositeModel.
+1. Need to be able to combine models using arithmetic operators (`+`, `-`, `/`, and `*`).
 
-2. Need to handle constraints.
+2. Need a SerialCompositeModel - the output of the first model serves as input of the second and so on, i.e. 
+`h(x) = g(f(x))`.
 
-3. Need to be able to fit composite models (also with constraints). 
+3. Need to handle constraints.
 
-4. Composite models currently take an `inmap` and `outmap` arguments to enable working with `LabeledInput` objects. After using this for a while I think it' stoo clumsy and inconvenient. A better approach which I intended to try may be to have composite models take an optional `DimMapping` (or some other name) argument which is an object that stores and keeps track of the dimensions of a composite model. It also knows which dimensions "disappear" and may keep track of intermediate products if needed for the inverse. I think this also may be a better way to handle inverse of composite models.
+4. Need to be able to fit composite models (also with constraints). 
+
+5. Composite models currently take an `inmap` and `outmap` arguments to enable working with `LabeledInput` objects. After using this for a while I think it' stoo clumsy and inconvenient. A better approach which I intended to try may be to have composite models take an optional `DimMapping` (or some other name) argument which is an object that stores and keeps track of the dimensions of a composite model. It also knows which dimensions "disappear" and may keep track of intermediate products if needed for the inverse. I think this also may be a better way to handle inverse of composite models.
 
 Fitters
 -------
