@@ -121,6 +121,8 @@ Model Fitting
 -------------
 
 Fittable models can be `linear` or `non-linear` in the regression sense. Currently only fitting of linear models with multiple parameter sets is supported. The intention was, in the long run, to provide support for non-linear models as well.
+
+
 Composite Models
 ----------------
 
