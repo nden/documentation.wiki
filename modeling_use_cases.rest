@@ -50,6 +50,12 @@ model = MyModel(par1=[[1, 2], [3, 4]], par2=1, param_dim=2)
 model = MyModel(par1=[1, 2, 3], par2=[1, 1], param_dim=2)
 ```
 
+7. A tricky error to handle is when a model takes int argument but one is passed as a list which is technically a valid initialization but otherwise incorrect. Example is the Gaussian model which currently makes the check in the `__init__` method.
+
+```
+gauss = Gaussian1D(amplitude=[10, 11], mean=1, stddev=2, param_dim=1)
+```
+
 Model Evaluation
 ----------------
 
