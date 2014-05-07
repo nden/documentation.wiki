@@ -10,8 +10,8 @@ wcs.add_transform(ImageFrame, FocalFrame, im2foc_transform)
 wcs.add_transform(FocalFrame, ICRS, foc2sky_transform)
 ```
 The interesting part of this is how the transforms are created. 
-They are instances of `SeparableTransform()` and In the examples 
-`n_inputs=2` - (x, y) coordinates.
+They are instances of ``SeparableTransform()`` and In the examples 
+``n_inputs=2`` - (x, y) coordinates.
 
 1. Example: A shift in only one dimension.
 
@@ -25,7 +25,7 @@ Out[130]: (-1.0, 2.0)
 
 ```
 The transform does a shift in x and keeps y as it is.
-“inmap” and “outmap” are lists of tuples specifying the input indices.
+``inmap`` and ``outmap`` are lists of tuples specifying the input indices.
 
 2. Example: A shift in x and a 2D polynomial in (x, y).
 ```
