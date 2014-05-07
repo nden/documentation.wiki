@@ -1,4 +1,4 @@
-The examples I will describe  take advantage of the proposed implementation of astropy.coordinates.TransformationGraph.  The WCS object has a _pipeline attribute. 
+The examples I will describe  take advantage of the proposed implementation of `astropy.coordinates.TransformationGraph`.  The WCS object has a `_pipeline` attribute. 
 
 ```
 wcs._pipeline = coordinates.transformations.TranformGraph()
