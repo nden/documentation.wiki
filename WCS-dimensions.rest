@@ -79,7 +79,7 @@ Out[151]: (11.967493004521277, 0.0026543351400877117, 6.0)
 
 ```
 
-A ``SeparableTransform`` 
+``SeparableTransform`` prototype
 
 ```
 class SeparableTransform(_CompositeModel):
@@ -106,4 +106,19 @@ class SeparableTransform(_CompositeModel):
                 result += res
         return result
 ```
+
+An ``IdentityTransform`` returns the input without changing it. Its useful because of the ``inmap`` 
+argument which allows to pick only certain inputs.
+
+```
+class IdentityTransform(Model):
+    def __init__(self, n_inputs):
+        self.n_inputs = n_inputs
+        self.n_outputs = n_inputs
+
+        super(IdentityTransform, self).__init__()
+
+    @format_input
+    def __call__(self, inmap=None, *args):
+        return args
 ```
