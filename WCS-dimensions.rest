@@ -78,3 +78,32 @@ In [151]: world(1,2)
 Out[151]: (11.967493004521277, 0.0026543351400877117, 6.0)
 
 ```
+
+A ``SeparableTransform`` 
+
+```
+class SeparableTransform(_CompositeModel):
+
+    def __init__(self, transforms, n_inputs, n_outputs, inmap=None, outmap=None):
+        super(SeparableTransform, self).__init__(transforms, n_inputs, n_outputs)
+        self._inmap = inmap
+
+    @format_input
+    def __call__(self, *args):
+        print("in sep1")
+        result = ()
+        if self._inmap is None:
+            # this should be a list of iterables
+            self._inmap = [range(len(args))]
+        print('inmap in separable', self._inmap)
+        for transform, indim in zip(self._transforms, self._inmap):
+            res = transform(*args, inmap=indim)
+            print('res', res)
+            #if np.isscalar(res):
+            if transform.n_outputs == 1:
+                result += (res,)
+            else:
+                result += res
+        return result
+```
+```
