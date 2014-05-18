@@ -16,7 +16,7 @@ These examples show how to create transforms so that the input data can be mappe
 
 ``IdentityTransforms`` returns the arguments without changing them
 
-In addition to this the ``call`` method of all models takes an optional `inmap` tuple and `format_input` was modified to return only the arguments indexed by `inmap`. This allows any number of input arguments to be passed to a model as long as `inmap` is specified and the number of indices in `inmap` is equal to `model.n_inputs`. For example 
+In addition to this the ``__call__`` method of all models takes an optional ``inmap`` tuple and ``format_input`` was modified to return only the arguments indexed by ``inmap``. This allows any number of input arguments to be passed to a model as long as ``inmap`` is specified and the number of indices in ``inmap`` is equal to ``model.n_inputs``. For example 
 
 ```
 offy = Shift(-1)
