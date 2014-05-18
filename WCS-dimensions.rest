@@ -1,17 +1,30 @@
-The examples I will describe  take advantage of the proposed implementation of ``astropy.coordinates.TransformationGraph``.  The WCS object has a ``_pipeline`` attribute. 
+The examples listed below are in the context of a generalized WCS and assume a WCS object has a ``_pipeline`` attribute which is an instance of the new ``astropy.coordinates.TransformationGraph`` in `astropy.coordinates`.
 
 ```
 wcs._pipeline = coordinates.transformations.TranformGraph()
 ```
-To create the pipeline I can use (I’ll use as an example the ACS pipeline)
+The WCS pipeline can be built adding transforms between coordinate systems/frames.
+
 ```
 wcs.add_transform(DetectorFrame, ImageFrame, det2im_transform)
 wcs.add_transform(ImageFrame, FocalFrame, im2foc_transform)
 wcs.add_transform(FocalFrame, ICRS, foc2sky_transform)
 ```
-The interesting part of this is how the transforms are created. 
-They are instances of ``SeparableTransform()`` and In the examples 
-``n_inputs=2`` - (x, y) coordinates.
+These examples show how to create transforms so that the input data can be mapped to the input to the transforms. A couple of new models are helpful:
+
+``SeparableTransform()`` is a composite model which takes a list of models and an ``inmap`` list and returns the concatenated output of all transforms.
+
+``IdentityTransforms`` returns the arguments without changing them
+
+In addition to this the ``call`` method of all models takes an optional `inmap` tuple and `format_input` was modified to return only the arguments indexed by `inmap`. This allows any number of input arguments to be passed to a model as long as `inmap` is specified and the number of indices in `inmap` is equal to `model.n_inputs`. For example 
+
+```
+offy = Shift(-1)
+offy(1,20,3, inmap=(1,))
+19
+```
+
+In the examples ``n_inputs=2`` - represents (x, y) detector coordinates.
 
 1. Example: A shift in only one dimension.
 
