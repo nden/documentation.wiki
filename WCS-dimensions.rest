@@ -48,14 +48,12 @@ shiftx = transforms.SeparableTransform([offx, id1], n_inputs=2,
 
 poly = transforms.SeparableTransform([p2, id1], n_inputs=2, n_outputs=2,
            inmap=[(0,1), (1,)], outmap=[(0,1), (1,)])
-```
-(If instead of 2D polynomial we had a SIP polynomial, it can be used directly in the SummedModel below.)
-```
+
 im2foc_transform = models.SummedModel([shiftx, poly])
 In [136]: im2foc_transform(1,2)
 Out[136]: array([ 8.,  4.])
 ```
-or
+(If instead of 2D polynomial we had a SIP polynomial, it can be used directly in the SummedModel below.)
 ```
 im2foc_transform = models.SummedModel([shiftx, sip])
 ```
