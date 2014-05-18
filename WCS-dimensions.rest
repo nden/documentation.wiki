@@ -53,7 +53,7 @@ im2foc_transform = models.SummedModel([shiftx, poly])
 In [136]: im2foc_transform(1,2)
 Out[136]: array([ 8.,  4.])
 ```
-(If instead of 2D polynomial we had a SIP polynomial, it can be used directly in the SummedModel below.)
+In the above example ``poly`` (which has n_inputs=1) is combined with an `IdentityTransfor`` in a ``SeparableTransform`` in order to get the two coordinates out. If instead of 2D polynomial we had a SIP polynomial, it can be used directly in the ``SummedModel``.
 ```
 im2foc_transform = models.SummedModel([shiftx, sip])
 ```
@@ -90,10 +90,6 @@ Out[151]: (11.967493004521277, 0.0026543351400877117, 6.0)
 
 ```
 
-A ``SeparableTransform`` combines transforms (models) the results of which are independent.
-(The name probably does not reflect the correct mathematical term, may need a better name.)
-Example 4 above illustrates what it is used for. 
-
 ```
 class SeparableTransform(_CompositeModel):
 
@@ -101,13 +97,12 @@ class SeparableTransform(_CompositeModel):
         super(SeparableTransform, self).__init__(transforms, n_inputs, n_outputs)
         self._inmap = inmap
 
-    @format_input
-    def __call__(self, *args):
+    def __call__(self, *args, **kwargs):
+        inmap = kwargs.pop('inmap', self._inmap)
         result = ()
-        if self._inmap is None:
-            # this should be a list of iterables
-            self._inmap = [range(len(args))]
-        for transform, indim in zip(self._transforms, self._inmap):
+        if inmap is None:
+            inmap = [range(len(args))] * len(args)
+        for transform, indim in zip(self._transforms, inmap):
             res = transform(*args, inmap=indim)
             if transform.n_outputs == 1:
                 result += (res,)
@@ -116,8 +111,6 @@ class SeparableTransform(_CompositeModel):
         return result
 ```
 
-An ``IdentityTransform`` returns the input without changing it. Its useful because of the ``inmap`` 
-argument which allows to pick only certain inputs.
 
 ```
 class IdentityTransform(Model):
@@ -128,6 +121,6 @@ class IdentityTransform(Model):
         super(IdentityTransform, self).__init__()
 
     @format_input
-    def __call__(self, inmap=None, *args):
+    def __call__(self, *args, **kwargs):
         return args
 ```
